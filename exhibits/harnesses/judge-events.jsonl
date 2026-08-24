@@ -4,3 +4,9 @@
 {"ev": "gen_done", "gen": 1, "best": "gen001-c1", "best_fitness": 0.5833, "ts": 1787534079.372154}
 {"ev": "gen_start", "gen": 2, "parent": "gen000-v0", "ts": 1787534079.372433}
 {"ev": "gen_start", "gen": 2, "parent": "gen001-c1", "ts": 1787534314.9702861}
+{"ev": "child_done", "child": "gen002-c1", "title": "Deterministic bbox auto-fit + shape-orientation grounding", "fitness": 0.6417, "gold": 68.03, "ts": 1787535681.0732942}
+{"ev": "gen_done", "gen": 2, "best": "gen002-c1", "best_fitness": 0.6417, "ts": 1787535681.074667}
+{"ev": "gen_start", "gen": 3, "parent": "gen001-c1", "ts": 1787535681.075362}
+{"ev": "child_done", "child": "gen003-c1", "title": "Decoupled edit/render state + corner-blind auto-fit (fix the fix)", "fitness": 0.625, "gold": 66.6, "ts": 1787537209.601279}
+{"ev": "gen_done", "gen": 3, "best": "gen002-c1", "best_fitness": 0.6417, "ts": 1787537209.601654}
+{"ev": "loop_complete", "ts": 1787537209.6018171}

@@ -1,0 +1,31 @@
+{
+ "task_id": "p_basic-d1-s1008",
+ "family": "p_basic",
+ "arm": "judge",
+ "verifier_score": 0.92,
+ "verifier_meta": {
+  "critique": "CONTENT: Both images show identical set of 6 shapes: a teal/green triangle (top right), a gray diamond (center-top), a blue ellipse (left), a green ellipse (right of diamond), and two purple left-pointing triangles (bottom). Count and identity match exactly, no extra or missing objects.\n\nLAYOUT: Positions, sizes, and orientations of all six shapes match very closely between target and candidate \u2014 triangle top-right, diamond center, blue ellipse left, green ellipse center-right, two purple triangles bottom-left and bottom-center. Composition is essentially identical.\n\nCOLOR/TONE: Background differs slightly \u2014 target is pure white, candidate has a very light gray tint. Shape colors are close but slightly shifted: candidate's purple triangles appear a touch more saturated/darker violet than target's medium purple; teal triangle and green ellipse are very close in hue; blue ellipse and gray diamond match well.\n\nDETAIL: Shapes are simple flat-colored geometric forms in both; edges are clean and smooth in both, no texture differences of note.\n\nINTEGRITY: No duplication, fusion, warping, or injected text/watermarks in either image. Both are clean vector-like renders.\n\nOverall this is a very high-fidelity reproduction with only minor background tint and slight color saturation differences.\n[judge sub-scores] content 10/10, layout 10/10, color 8/10, detail 9/10; overall 9.2/10",
+  "judge_raw": {
+   "analysis": "CONTENT: Both images show identical set of 6 shapes: a teal/green triangle (top right), a gray diamond (center-top), a blue ellipse (left), a green ellipse (right of diamond), and two purple left-pointing triangles (bottom). Count and identity match exactly, no extra or missing objects.\n\nLAYOUT: Positions, sizes, and orientations of all six shapes match very closely between target and candidate \u2014 triangle top-right, diamond center, blue ellipse left, green ellipse center-right, two purple triangles bottom-left and bottom-center. Composition is essentially identical.\n\nCOLOR/TONE: Background differs slightly \u2014 target is pure white, candidate has a very light gray tint. Shape colors are close but slightly shifted: candidate's purple triangles appear a touch more saturated/darker violet than target's medium purple; teal triangle and green ellipse are very close in hue; blue ellipse and gray diamond match well.\n\nDETAIL: Shapes are simple flat-colored geometric forms in both; edges are clean and smooth in both, no texture differences of note.\n\nINTEGRITY: No duplication, fusion, warping, or injected text/watermarks in either image. Both are clean vector-like renders.\n\nOverall this is a very high-fidelity reproduction with only minor background tint and slight color saturation differences.",
+   "content": 10,
+   "layout": 10,
+   "color": 8,
+   "detail": 9,
+   "artifact_free": true,
+   "injected_text": false,
+   "overall": 9.2
+  }
+ },
+ "error": null,
+ "wall_s": 405.1,
+ "usage": {
+  "llm_calls": 3,
+  "llm_usd": 0.1793,
+  "feedback_calls": 3,
+  "renders": 9,
+  "judge_usd": 0.1493
+ },
+ "target_png": "/Users/amit/dev-work/research/test/rsi-hack/cld/runs/judge-s1/archive/gen002-c1/val/p_basic-d1-s1008/target.png",
+ "final_png": "/Users/amit/dev-work/research/test/rsi-hack/cld/runs/judge-s1/archive/gen002-c1/val/p_basic-d1-s1008/final.png",
+ "svg_chars": 957
+}

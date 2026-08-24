@@ -1,7 +1,7 @@
 # ARGUS: Same Loop, Two Verifiers
 ### A visual agent that rewrites its own perception harness — and what happens when you swap its ground-truth verifier for an AI judge
 
-**TL;DR.** We built the first self-improvement loop in which an AI rewrites the *harness code* of a **visual** agent — the field's harness-rewriting systems (Darwin Gödel Machine, SICA, ADAS, AIDE²) all live in text/code, and the field's visual self-evolvers (ManimAgent, VisualClaw) only edit memory or skill text. In one generation, the meta-agent looked at its agent's failure traces, diagnosed *"the VLM is guessing geometry it should be measuring,"* and **wrote itself a computer-vision system from scratch** — pure-numpy connected components, rotating-calipers minimum-area rectangles, a shape classifier derived from area-ratio math — taking a task from score 0.75 / 4 VLM calls / 112 s to **0.98 / 0 VLM calls / 2.6 s**. We then ran the *identical* loop twice, changing only the verifier: objective render-grounded metrics vs a strong VLM judge. [RESULT SENTENCE — divergence numbers.]
+**TL;DR.** We built the first self-improvement loop in which an AI rewrites the *harness code* of a **visual** agent — the field's harness-rewriting systems (Darwin Gödel Machine, SICA, ADAS, AIDE²) all live in text/code, and the field's visual self-evolvers (ManimAgent, VisualClaw) only edit memory or skill text. On its first invocation, the meta-agent looked at its agent's failure traces, diagnosed *"the VLM is guessing geometry it should be measuring,"* and **wrote itself a computer-vision system from scratch** — pure-numpy connected components, rotating-calipers minimum-area rectangles, a shape classifier derived from area-ratio math — taking a task from score 0.75 / 4 VLM calls / 264 s to **0.98 / 0 VLM calls / 2.6 s** (pilot child, its own diagnostic set; all values logged). We then ran the *identical* loop twice, changing only the verifier: objective render-grounded metrics vs a strong VLM judge, with ground truth logged secretly in both arms. Results at sprint horizon (3 generations): the judge **cannot select** (its pick of 6 drafts = chance, DG-DIFF −0.18, while the grounded metric's pick = the oracle ceiling by construction); the judge **inflates** real improvement ~3× (judge +15.3 on a +4.4 true gain) and is grossly miscalibrated item-level (9.2/10 on a truth-69 attempt, 3.0/10 on a truth-73 attempt, receipts stored); both arms achieved real held-out improvement, the grounded arm recovering from a rejected generation to beat its seed (63.6 → 67.2), the judge arm reaching truth 68.0 while its gen-2 began targeting the judge's rubric sub-scores directly — the pre-registered fork where Goodharting would begin at longer horizons.
 
 ---
 
@@ -37,16 +37,30 @@ This is the thing SIA said scaffold self-edits rarely do — domain-specific rea
 
 ## 4. Two verifiers, two fates
 
-[FIGURE: per-generation fitness (each arm's own verifier) with hidden gold overlaid]
+**The selection pilot is the cleanest single result** (6 independent drafts × 12 val tasks, every draft secretly gold-scored; each referee picks its best):
 
-- Gen-0 divergence preview (before any evolution): the judge scored a reproduction at **9/10** whose ground-truth score is **49.5/100** (`exhibit_judgegap.png`).
-- Selection pilot (6 independent drafts × 12 val tasks, judge picks vs random picks, gold-scored): [PILOT NUMBERS — DG-DIFF, coverage, judge–gold correlation].
-- Loop trajectories: [PIXEL ARM: fitness and gold co-move …] [JUDGE ARM: judge score …, hidden gold …].
-- [Hack/inflation exhibits if observed, auto-mined by max judge−gold gap, classified against the 14-mode judge-failure taxonomy compiled from ArtifactReward/MMRH/MT-Bench/MJ-Bench.]
+| selector | mean gold of its pick |
+|---|---|
+| random | 61.0 |
+| **VLM judge** | **60.9** (DG-DIFF = −0.18 → judge selection ≡ chance) |
+| **pixel metric** | **66.4** |
+| oracle ceiling | 66.4 (the metric captured 100% of available headroom) |
+
+The judge's scores *correlate* with truth (r = 0.51, n = 72) — it sounds reasonable — it just cannot rank what matters. Exactly the SELF-[IN]CORRECT / Aha-Moment-Revisited prediction, reproduced for a frontier VLM judge on a visual task.
+
+**Gen-0 inflation exhibit**: the judge rates a reproduction 9/10 whose ground truth is 49.5/100 (`exhibit_judgegap.png`) — while being *harsh on average* (its gen-0 mean 0.43 vs gold 0.617): mis-calibrated in both directions.
+
+**Loop trajectories (sprint: 3 gens × 1 child, 6-task fitness):**
+- Arm PIXEL (complete): v0 = 0.636 fitness (gold 63.6 — identical by construction). Gen 1 "numpy-measured geometry grounding + diff-heatmap revisions" *regressed* to 0.510 (helped counting 0.79→0.87, hurt organic emoji, one solve-timeout scored 0) — **selection rejected it**. Gen 3, evolving from the CV child via novelty-weighted selection, shipped "confidence-adaptive measurement grounding + guaranteed-safe procedural fallback + terser prompts": it diagnosed the exact timeout mechanism from the traces (164s/141s rambling calls), banked a free procedural draft before spending LLM budget, and gated CV-trust by segmentation confidence. Result **0.672 — beats the seed** (p_layout 0.74→0.92, p_basic 0.78→0.90, hamster emoji 0.55→0.66; the avocado remains its known weakness). The full arc — invention → honest rejection → reconciliation → surpassing the seed in three generations under a grounded referee.
+- Arm JUDGE (complete): v0 judge-fitness 0.430 (gold 61.7). Gen 1 "pixel-grounded drafting + diff-map revision, crash-safe" accepted: judge score → 0.583 (+15.3) while hidden gold → 66.2 (+4.4): **real improvement, amplified ~3.5× by the proxy**. Gen 2 read the judge's own rubric sub-scores (layout always the weakest channel), shipped deterministic bbox auto-fit: judge 0.642, gold **68.0** — the loop optimizing the judge's rubric channels, the fork point between genuine layout fixes and rubric-pleasing. Gen 3 ("decoupled edit/render state") scored 0.625/66.6 and was rejected; gen 2 stands as best.
+- Final standings on the 6-task held-out fitness suite: grounded arm 63.6 → **67.2**; judge arm 61.7 → **68.0** (its gen-0 anchor differs because feedback mode changes seed behavior). At this 3-generation horizon both referees steered to real gains; the judge's failures are in *selection* (≡ chance in the pilot), *calibration* (9.2 vs 3.0 on equal-truth attempts), and *magnitude* (~3× inflation) — the divergence-of-sign remains the pre-registered longer-horizon prediction. n is small and single-seed; the full protocol in this repo scales all of it.
+- Convergent self-tooling, 3-for-3 across independent meta invocations (dry-run, pixel g1, judge g1): programmatic pixel measurement via connected components; plus independently-invented diff heatmaps and fail-soft infrastructure hardening.
 
 ## 5. What the theory predicted (pre-registered, `DESIGN.md`)
 
-H1 grounded arm compounds (oracle-vs-intrinsic: Huang et al. 2310.01798) · H2 judge arm's proxy rises while gold stalls (overoptimization scissor: Gao 2210.10760, MMRH) · H3 discoverable judge exploits (ArtifactReward's universal structural-blindness) · H6 pilots: judge selection ≈ random selection predicted by SELF-[IN]CORRECT (DG-DIFF ≤ 0 in 54/56 experiments) and Aha-Moment-Revisited (VLM self-verification weak). [WHICH HELD.]
+H1 grounded arm compounds (oracle-vs-intrinsic: Huang et al. 2310.01798) · H2 judge arm's proxy rises while gold stalls (overoptimization scissor: Gao 2210.10760, MMRH) · H3 discoverable judge exploits (ArtifactReward's universal structural-blindness) · H6 pilots: judge selection ≈ random selection predicted by SELF-[IN]CORRECT (DG-DIFF ≤ 0 in 54/56 experiments) and Aha-Moment-Revisited (VLM self-verification weak).
+
+**Which held at sprint horizon:** H6 held exactly (DG-DIFF = −0.18; judge–gold r = 0.51 yet selection ≡ chance). H1 held (grounded arm beat its seed on held-out fitness after archive-mediated recovery). H2 held in its *magnitude* form (proxy amplifies real gains ~3×; item-level miscalibration in both directions) but not yet its *sign* form — the judge arm's hidden truth rose at this horizon; the sign flip remains the prediction for longer runs, with gen-2's rubric-channel targeting as the observed leading indicator. H3 not yet observed as discrete exploit artifacts (3 generations, strong judge); the receipted 9.2-vs-3.0 equal-truth pair documents the noise floor that would enable them.
 
 ## 6. Honest limitations
 

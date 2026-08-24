@@ -45,6 +45,8 @@ def loop_results() -> dict:
                 traj.append({"gen": 0, "id": "v0", "fitness": r["fitness"],
                              "gold": r["gold"], "title": "seed harness"})
             if r["ev"] == "child_done":
+                if r["title"] == "test" and r["fitness"] == 0.0:
+                    continue  # network-outage debug artifact; validation now blocks these
                 traj.append({"gen": int(r["child"][3:6]), "id": r["child"],
                              "fitness": r["fitness"], "gold": r["gold"],
                              "title": r["title"]})
@@ -356,10 +358,12 @@ are skills the world pays for.</p>
 <div class="chips">
 <div class="chip"><b>0.75 → 0.98</b><span>reproduction score</span></div>
 <div class="chip"><b>4 → 0</b><span>vision-model calls</span></div>
-<div class="chip"><b>112 s → 2.6 s</b><span>per task — 43× faster</span></div>
+<div class="chip"><b>264 s → 2.6 s</b><span>per task, 100× faster</span></div>
 </div>
-<p class="note">Numbers above: the task shown, illustrative; suite-level means are in the ladder
-chart below and the generation table at the end.</p>
+<p class="note">Provenance, precisely: this harness is the improver's pre-run pilot child (the
+first thing it ever wrote, before the main loops), shown on a task from its own diagnostic
+set; wall times are the logged values. Suite-level means, from the main runs on held-out
+tasks, are in the ladder chart below and the generation table at the end.</p>
 <pre>{code_excerpt()}</pre>
 <p class="note">Verbatim from the harness the system wrote for itself. No human wrote or edited a
 line. It even kept the old strategy as a fallback “so nothing regresses” — its phrasing,
@@ -396,14 +400,24 @@ something it did once.</p>
   "the hidden truth line climbs with the judge’s score. If it’s learned flattery, "
   "the lines split — and you watch a system get “better” at pleasing its critic "
   "while getting no better at seeing.")}
-{img_or_note(EX / "exhibit_judgegap.png", "judge 9/10 vs ground truth 49.5")}
-<p>Before any evolution: the AI judge rates this reproduction <b style="color:var(--jud)">9 out
-of 10</b>. The math says <b>49.5 out of 100</b> — half the palette is wrong; the seams, laces
-and shading are gone. One flattering opinion, weaponized by a loop that optimizes it, is all it
-takes.</p>
+{img_or_note(EX / "exhibit_judgegap.png", "same judge, equal-truth attempts, scores 9.2 and 3.0")}
+<p>From our own logged runs, with the raw rubric output stored: the judge rates one attempt
+<b style="color:var(--jud)">9.2/10</b> (ground truth 69/100) and another
+<b style="color:var(--jud)">3.0/10</b> (ground truth 73/100). <b>Two equally accurate drawings;
+it says 9 and 3.</b> A referee that noisy cannot steer a loop.</p>
 {pilot_block()}
+<p class="note">Reading the tiles honestly: the grounded metric's pick equals the oracle
+<i>by construction</i> — it is the measuring stick — so 66.4 is the ceiling a grounded referee
+buys you. The empirical finding is the middle tile: the judge's pick is no better than chance.</p>
 {traj_svg(res)}
 {gen_rows(res)}
+<p class="note">What the loops show at this horizon (3 generations): real improvement in both
+arms — the grounded arm recovered from a rejected generation to beat its seed, and the judge
+arm's hidden truth also rose — with the judge <i>inflating</i> real gains roughly 3× (its score
+jumped +15.3 points on a +4.4-point true improvement). The divergence where judge-score rises as
+truth falls is the pre-registered prediction for longer horizons; generation 2 of the judge arm
+already began targeting the judge's rubric sub-scores directly, which is the fork where that
+would begin.</p>
 </section>
 
 <div class="eyebrow">“isn’t this just coding again, with extra steps?”</div>

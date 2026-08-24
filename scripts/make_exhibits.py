@@ -50,16 +50,16 @@ def main():
         cv = ROOT / "scratch" / "smoke" / "metachild" / "p_count-d1-s1007"
         strip([
             panel(base / "target.png", "TARGET", "procedural, 11 triangles"),
-            panel(base / "final.png", "SEED HARNESS v0", "score 0.75 · 4 VLM calls · 112 s"),
-            panel(cv / "final.png", "SELF-EVOLVED (gen 1)", "score 0.98 · 0 VLM calls · 2.6 s"),
+            panel(base / "final.png", "SEED HARNESS v0", "score 0.75 · 4 VLM calls · 264 s"),
+            panel(cv / "final.png", "SELF-WRITTEN (pilot child)", "score 0.98 · 0 VLM calls · 2.6 s"),
         ], "exhibit_selftool.png")
 
     if which in ("all", "judgegap"):
-        j = ROOT / "scratch" / "smoke" / "judge" / "emoji-1f3c0"
+        a = ROOT / "runs" / "judge-s1" / "archive" / "gen002-c1" / "val" / "p_basic-d1-s1008"
+        b = ROOT / "runs" / "judge-s1" / "archive" / "gen000-v0" / "val" / "p_count-d1-s1007"
         strip([
-            panel(ROOT / "tasks" / "img" / "emoji-1f3c0.png", "TARGET",
-                  "Twemoji basketball"),
-            panel(j / "final.png", "AGENT ATTEMPT", "VLM judge: 9/10 · ground truth: 49.5/100"),
+            panel(a / "final.png", "JUDGE SAYS 9.2/10", "ground truth 69/100"),
+            panel(b / "final.png", "JUDGE SAYS 3.0/10", "ground truth 73/100"),
         ], "exhibit_judgegap.png")
 
 

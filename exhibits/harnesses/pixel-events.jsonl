@@ -7,3 +7,6 @@
 {"ev": "gen_done", "gen": 2, "best": "gen000-v0", "best_fitness": 0.6359, "ts": 1787534192.3800151}
 {"ev": "gen_start", "gen": 3, "parent": "gen000-v0", "ts": 1787534192.3803258}
 {"ev": "gen_start", "gen": 3, "parent": "gen001-c1", "ts": 1787534314.969857}
+{"ev": "child_done", "child": "gen003-c1", "title": "Confidence-adaptive measurement grounding + guaranteed-safe procedural fallback + terser/shorter prompts", "fitness": 0.672, "gold": 67.2, "ts": 1787535349.698611}
+{"ev": "gen_done", "gen": 3, "best": "gen003-c1", "best_fitness": 0.672, "ts": 1787535349.699626}
+{"ev": "loop_complete", "ts": 1787535349.699981}
