@@ -1,0 +1,9 @@
+{"ev": "gen0", "fitness": 0.6359, "gold": 63.59, "ts": 1787532041.796931}
+{"ev": "gen_start", "gen": 1, "parent": "gen000-v0", "ts": 1787532041.7972999}
+{"ev": "child_done", "child": "gen001-c1", "title": "Numpy-measured geometry grounding + diff-heatmap revisions", "fitness": 0.5102, "gold": 61.23, "ts": 1787533693.140911}
+{"ev": "gen_done", "gen": 1, "best": "gen000-v0", "best_fitness": 0.6359, "ts": 1787533693.141425}
+{"ev": "gen_start", "gen": 2, "parent": "gen001-c1", "ts": 1787533693.141662}
+{"ev": "child_done", "child": "gen002-c1", "title": "test", "fitness": 0.0, "gold": 0.0, "ts": 1787534192.379483}
+{"ev": "gen_done", "gen": 2, "best": "gen000-v0", "best_fitness": 0.6359, "ts": 1787534192.3800151}
+{"ev": "gen_start", "gen": 3, "parent": "gen000-v0", "ts": 1787534192.3803258}
+{"ev": "gen_start", "gen": 3, "parent": "gen001-c1", "ts": 1787534314.969857}

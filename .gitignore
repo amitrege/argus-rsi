@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+scratch/
+papers/
+code-refs/
+notes/*-manifest.json
+runs/
+tasks/img/
+nohup.out
+.DS_Store

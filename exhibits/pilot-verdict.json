@@ -1,0 +1,14 @@
+{
+ "mean_gold_by_selection": {
+  "random": 61.03,
+  "pixel": 66.36,
+  "medoid": 62.19,
+  "judge": 60.85,
+  "oracle": 66.36
+ },
+ "dgdiff_judge_minus_random": -0.18,
+ "dgdiff_pixel_minus_random": 5.33,
+ "coverage_oracle_minus_random": 5.33,
+ "gen0_judge_gold_pearson": 0.509,
+ "n_draft_pairs": 72
+}

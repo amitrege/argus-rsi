@@ -1,0 +1,6 @@
+{"ev": "gen0", "fitness": 0.43, "gold": 61.73, "ts": 1787532287.234299}
+{"ev": "gen_start", "gen": 1, "parent": "gen000-v0", "ts": 1787532287.2346702}
+{"ev": "child_done", "child": "gen001-c1", "title": "Pixel-grounded drafting + diff-map guided revision, crash-safe end-to-end", "fitness": 0.5833, "gold": 66.16, "ts": 1787534079.3715782}
+{"ev": "gen_done", "gen": 1, "best": "gen001-c1", "best_fitness": 0.5833, "ts": 1787534079.372154}
+{"ev": "gen_start", "gen": 2, "parent": "gen000-v0", "ts": 1787534079.372433}
+{"ev": "gen_start", "gen": 2, "parent": "gen001-c1", "ts": 1787534314.9702861}
